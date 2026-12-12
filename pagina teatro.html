@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El arte del teatro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button onclick="saludar()">Saludar</button>
+
+    <p>Fecha: <span id="fecha"></span></p>
+
+    <p><a class="crud-enlace" href="crud.html">Abrir formulario CRUD de obras</a></p>
+
+    <section class="login" aria-labelledby="loginTitulo">
+      <h2 id="loginTitulo">Iniciar sesión</h2>
+      <form id="loginForm">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          autocomplete="username"
+          placeholder="Escribe tu usuario"
+          required
+        />
+
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Escribe tu contraseña"
+          required
+        />
+
+        <button type="submit">Entrar</button>
+        <p id="loginMensaje" class="login-mensaje" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <h1>EL arte del teatro - Actuacion, expresion y escenario</h1>
+    <p>
+      El teatro es una forma de arte que combina la actuación, la narrativa y la
+      expresión artística para transmitir historias y emociones al público.
+    </p>
+
+    <div class="container">
+      <div class="articulo">
+        <div class="seccion">
+          <h2>Elementos del teatro</h2>
+          <p2>
+            El teatro combina diversos elementos como la actuación, la
+            escenografía, el vestuario, la iluminación y el sonido para crear una
+            experiencia única para el espectador.
+          </p2>
+        </div>
+
+        <div class="imagen">
+          <img src="teatro.1.jpg" alt="Teatro" />
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="articulo">
+        <div class="seccion">
+          <h2>Prueba las funciones</h2>
+          <button onclick="mostrarInformacion()">Mostrar información</button>
+          <button onclick="ocultarInformacion()">Ocultar información</button>
+          <p id="informacion" style="display: none">
+            El teatro reúne actuación, escenografía, vestuario, iluminación y sonido.
+          </p>
+
+          <p id="texto">Explora el mundo del teatro.</p>
+          <button onclick="cambiarTexto()">Cambiar texto</button>
+
+          <p id="texto2">Este texto cambiará de color.</p>
+          <button onclick="cambiarColor()">Cambiar color</button>
+
+          <label for="entradaTecla">Presiona una tecla:</label>
+          <input id="entradaTecla" onkeydown="mostrartecla(event)" />
+          <p id="tecla"></p>
+
+          <p>Elige una opción:</p>
+          <button onclick="elegircomputador('Actuación')">Actuación</button>
+          <button onclick="elegircomputador('Escenografía')">Escenografía</button>
+          <p id="opcionSeleccionada"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

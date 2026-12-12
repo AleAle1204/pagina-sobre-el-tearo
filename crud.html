@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrar obras | El arte del teatro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="crud-pagina">
+      <header class="crud-cabecera">
+        <h1>Obras de teatro</h1>
+        <a class="crud-enlace" href="pagina teatro.html">Volver a la página del teatro</a>
+      </header>
+
+      <form id="obraForm" class="crud-formulario">
+        <h2 id="tituloFormulario">Registrar obra</h2>
+        <input id="obraId" type="hidden" />
+
+        <label for="tituloObra">
+          Título
+          <input id="tituloObra" name="titulo" type="text" maxlength="120" required />
+        </label>
+
+        <label for="autorObra">
+          Autor
+          <input id="autorObra" name="autor" type="text" maxlength="120" required />
+        </label>
+
+        <label for="generoObra">
+          Género
+          <input id="generoObra" name="genero" type="text" maxlength="80" required />
+        </label>
+
+        <label for="anioObra">
+          Año
+          <input id="anioObra" name="anio" type="number" min="0" max="9999" step="1" required />
+        </label>
+
+        <div class="crud-acciones">
+          <button id="guardarObra" type="submit">Guardar obra</button>
+          <button id="cancelarEdicion" type="button" hidden>Cancelar edición</button>
+        </div>
+        <p id="mensajeCrud" class="crud-mensaje" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="tabla-contenedor">
+        <table class="tabla-obras">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Género</th>
+              <th>Año</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="filasObras"></tbody>
+        </table>
+      </div>
+      <p class="crud-nota">Esta tabla de práctica es pública. No guardes información personal.</p>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../script.js" defer></script>
+  </body>
+</html>
